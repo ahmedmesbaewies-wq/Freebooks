@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النوتة السرية - حفظ بياناتك الآمن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --dark-color: #2d3436;
+            --light-color: #f5f6fa;
+            --danger-color: #d63031;
+            --success-color: #00b894;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* تصميم الهيدر */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .auth-buttons button {
+            background-color: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .auth-buttons button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* تصميم الفورم */
+        .auth-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 50px auto;
+        }
+        
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        /* تصميم لوحة التحكم */
+        .dashboard {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .notes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .note-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .note-card textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .note-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .note-actions button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .save-btn {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .add-note-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .add-note-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* تصميم ملفات الوسائط */
+        .media-container {
+            margin-top: 30px;
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .media-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .media-item img, .media-item video {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .media-item audio {
+            width: 100%;
+            padding: 10px;
+        }
+        
+        .media-item-actions {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .media-item-actions button {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .upload-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .upload-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* تصميم التنقل */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        /* تصميم الاستجابة للجوال */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .notes-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .media-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">النوتة السرية</div>
+            <div class="auth-buttons">
+                <button id="loginBtn">تسجيل الدخول</button>
+                <button id="registerBtn">إنشاء حساب</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- نموذج التسجيل -->
+        <div id="registerForm" class="auth-form" style="display: none;">
+            <h2>إنشاء حساب جديد</h2>
+            <form id="registerFormElement">
+                <div class="form-group">
+                    <label for="regUsername">اسم المستخدم</label>
+                    <input type="text" id="regUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">كلمة المرور</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regRecoveryCode">الرقم السري للاستعادة (في حالة نسيان كلمة المرور)</label>
+                    <input type="text" id="regRecoveryCode" required>
+                </div>
+                <button type="submit" class="submit-btn">إنشاء حساب</button>
+            </form>
+            <div class="form-footer">
+                لديك حساب بالفعل؟ <a href="#" id="showLoginFromRegister">تسجيل الدخول</a>
+            </div>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div id="loginForm" class="auth-form" style="display: none;">
+            <h2>تسجيل الدخول</h2>
+            <form id="loginFormElement">
+                <div class="form-group">
+                    <label for="loginUsername">اسم المستخدم</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">تسجيل الدخول</button>
+            </form>
+            <div class="form-footer">
+                لا تملك حسابًا؟ <a href="#" id="showRegisterFromLogin">إنشاء حساب</a> | 
+                <a href="#" id="showRecovery">نسيت كلمة المرور؟</a>
+            </div>
+        </div>
+
+        <!-- نموذج استعادة كلمة المرور -->
+        <div id="recoveryForm" class="auth-form" style="display: none;">
+            <h2>استعادة كلمة المرور</h2>
+            <form id="recoveryFormElement">
+                <div class="form-group">
+                    <label for="recoveryUsername">اسم المستخدم</label>
+                    <input type="text" id="recoveryUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="recoveryCode">الرقم السري للاستعادة</label>
+                    <input type="text" id="recoveryCode" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">كلمة المرور الجديدة</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">تغيير كلمة المرور</button>
+            </form>
+            <div class="form-footer">
+                <a href="#" id="showLoginFromRecovery">العودة لتسجيل الدخول</a>
+            </div>
+        </div>
+
+        <!-- لوحة التحكم -->
+        <div id="dashboard" class="dashboard">
+            <div class="welcome-message">
+                <h2>مرحبًا بك في النوتة السرية</h2>
+                <p>هنا يمكنك حفظ جميع ملاحظاتك وملفاتك السرية بشكل آمن</p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="notes">الملاحظات</div>
+                <div class="tab" data-tab="media">الوسائط</div>
+            </div>
+
+            <!-- قسم الملاحظات -->
+            <div id="notesTab" class="tab-content">
+                <button id="addNoteBtn" class="add-note-btn">
+                    <i class="fas fa-plus"></i> إضافة ملاحظة جديدة
+                </button>
+                <div id="notesContainer" class="notes-container">
+                    <!-- سيتم إضافة الملاحظات هنا ديناميكيًا -->
+                </div>
+            </div>
+
+            <!-- قسم الوسائط -->
+            <div id="mediaTab" class="tab-content" style="display: none;">
+                <div class="upload-section">
+                    <h3>رفع ملفات جديدة</h3>
+                    <input type="file" id="mediaUpload" multiple accept="image/*, video/*, audio/*" style="display: none;">
+                    <button id="uploadBtn" class="upload-btn">
+                        <i class="fas fa-upload"></i> اختر ملفات
+                    </button>
+                    <span id="uploadStatus"></span>
+                </div>
+                <div class="media-container">
+                    <h3>ملفاتك المحفوظة</h3>
+                    <div id="mediaGrid" class="media-grid">
+                        <!-- سيتم إضافة الوسائط هنا ديناميكيًا -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        let users = JSON.parse(localStorage.getItem('secretNoteUsers')) || [];
+        let currentUser = null;
+        let notes = JSON.parse(localStorage.getItem('secretNotes')) || [];
+        let media = JSON.parse(localStorage.getItem('secretMedia')) || [];
+
+        // عناصر DOM
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const registerForm = document.getElementById('registerForm');
+        const loginForm = document.getElementById('loginForm');
+        const recoveryForm = document.getElementById('recoveryForm');
+        const dashboard = document.getElementById('dashboard');
+        
+        // أحداث النقر على الأزرار
+        loginBtn.addEventListener('click', () => {
+            registerForm.style.display = 'none';
+            recoveryForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            dashboard.style.display = 'none';
+        });
+        
+        registerBtn.addEventListener('click', () => {
+            loginForm.style.display = 'none';
+            recoveryForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            dashboard.style.display = 'none';
+        });
+        
+        document.getElementById('showLoginFromRegister').addEventListener('click', (e) => {
+            e.preventDefault();
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+        
+        document.getElementById('showRegisterFromLogin').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        });
+        
+        document.getElementById('showRecovery').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            recoveryForm.style.display = 'block';
+        });
+        
+        document.getElementById('showLoginFromRecovery').addEventListener('click', (e) => {
+            e.preventDefault();
+            recoveryForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+
+        // تسجيل مستخدم جديد
+        document.getElementById('registerFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const recoveryCode = document.getElementById('regRecoveryCode').value;
+            
+            // التحقق من عدم وجود مستخدم بنفس الاسم
+            if (users.some(user => user.username === username)) {
+                alert('اسم المستخدم موجود بالفعل!');
+                return;
+            }
+            
+            // إضافة المستخدم الجديد
+            users.push({
+                username,
+                password,
+                recoveryCode
+            });
+            
+            localStorage.setItem('secretNoteUsers', JSON.stringify(users));
+            alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            
+            // تفريغ الحقول
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regRecoveryCode').value = '';
+        });
+
+        // تسجيل الدخول
+        document.getElementById('loginFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(user => user.username === username && user.password === password);
+            
+            if (user) {
+                currentUser = username;
+                loginForm.style.display = 'none';
+                dashboard.style.display = 'block';
+                loadUserData();
+            } else {
+                alert('اسم المستخدم أو كلمة المرور غير صحيحة!');
+            }
+        });
+
+        // استعادة كلمة المرور
+        document.getElementById('recoveryFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('recoveryUsername').value;
+            const recoveryCode = document.getElementById('recoveryCode').value;
+            const newPassword = document.getElementById('newPassword').value;
+            
+            const userIndex = users.findIndex(user => user.username === username && user.recoveryCode === recoveryCode);
+            
+            if (userIndex !== -1) {
+                users[userIndex].password = newPassword;
+                localStorage.setItem('secretNoteUsers', JSON.stringify(users));
+                alert('تم تغيير كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول.');
+                recoveryForm.style.display = 'none';
+                loginForm.style.display = 'block';
+                
+                // تفريغ الحقول
+                document.getElementById('recoveryUsername').value = '';
+                document.getElementById('recoveryCode').value = '';
+                document.getElementById('newPassword').value = '';
+            } else {
+                alert('بيانات الاستعادة غير صحيحة!');
+            }
+        });
+
+        // تحميل بيانات المستخدم
+        function loadUserData() {
+            // تحميل الملاحظات
+            const userNotes = notes.filter(note => note.user === currentUser);
+            const notesContainer = document.getElementById('notesContainer');
+            notesContainer.innerHTML = '';
+            
+            userNotes.forEach((note, index) => {
+                const noteCard = document.createElement('div');
+                noteCard.className = 'note-card';
+                noteCard.innerHTML = `
+                    <textarea id="note-${index}">${note.text}</textarea>
+                    <div class="note-actions">
+                        <button class="delete-btn" data-id="${note.id}">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                        <button class="save-btn" data-id="${note.id}">
+                            <i class="fas fa-save"></i> حفظ
+                        </button>
+                    </div>
+                `;
+                notesContainer.appendChild(noteCard);
+                
+                // أحداث الحفظ والحذف
+                noteCard.querySelector('.save-btn').addEventListener('click', () => {
+                    const newText = noteCard.querySelector(`#note-${index}`).value;
+                    updateNote(note.id, newText);
+                });
+                
+                noteCard.querySelector('.delete-btn').addEventListener('click', () => {
+                    deleteNote(note.id);
+                });
+            });
+            
+            // تحميل الوسائط
+            const userMedia = media.filter(item => item.user === currentUser);
+            const mediaGrid = document.getElementById('mediaGrid');
+            mediaGrid.innerHTML = '';
+            
+            userMedia.forEach(item => {
+                const mediaItem = document.createElement('div');
+                mediaItem.className = 'media-item';
+                
+                if (item.type.startsWith('image')) {
+                    mediaItem.innerHTML = `
+                        <img src="${item.url}" alt="صورة محفوظة">
+                        <div class="media-item-actions">
+                            <button class="delete-media" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                } else if (item.type.startsWith('video')) {
+                    mediaItem.innerHTML = `
+                        <video controls>
+                            <source src="${item.url}" type="${item.type}">
+                        </video>
+                        <div class="media-item-actions">
+                            <button class="delete-media" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                } else if (item.type.startsWith('audio')) {
+                    mediaItem.innerHTML = `
+                        <audio controls>
+                            <source src="${item.url}" type="${item.type}">
+                        </audio>
+                        <div class="media-item-actions">
+                            <button class="delete-media" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                
+                mediaGrid.appendChild(mediaItem);
+                
+                // حدث حذف الوسائط
+                mediaItem.querySelector('.delete-media').addEventListener('click', () => {
+                    deleteMedia(item.id);
+                });
+            });
+        }
+
+        // إضافة ملاحظة جديدة
+        document.getElementById('addNoteBtn').addEventListener('click', () => {
+            const newNote = {
+                id: Date.now(),
+                user: currentUser,
+                text: ''
+            };
+            
+            notes.push(newNote);
+            localStorage.setItem('secretNotes', JSON.stringify(notes));
+            loadUserData();
+        });
+
+        // تحديث ملاحظة
+        function updateNote(id, newText) {
+            const noteIndex = notes.findIndex(note => note.id === id);
+            if (noteIndex !== -1) {
+                notes[noteIndex].text = newText;
+                localStorage.setItem('secretNotes', JSON.stringify(notes));
+                alert('تم حفظ الملاحظة بنجاح!');
+            }
+        }
+
+        // حذف ملاحظة
+        function deleteNote(id) {
+            if (confirm('هل أنت متأكد من حذف هذه الملاحظة؟')) {
+                notes = notes.filter(note => note.id !== id);
+                localStorage.setItem('secretNotes', JSON.stringify(notes));
+                loadUserData();
+            }
+        }
+
+        // رفع وسائط
+        document.getElementById('uploadBtn').addEventListener('click', () => {
+            document.getElementById('mediaUpload').click();
+        });
+        
+        document.getElementById('mediaUpload').addEventListener('change', (e) => {
+            const files = e.target.files;
+            const uploadStatus = document.getElementById('uploadStatus');
+            
+            if (files.length > 0) {
+                uploadStatus.textContent = 'جاري الرفع...';
+                
+                // في تطبيق حقيقي، هنا يجب رفع الملفات لخادم
+                // لكننا سنحفظها فقط في localStorage كمثال
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const fileType = file.type;
+                    const fileName = file.name;
+                    
+                    if (fileType.startsWith('image/') || fileType.startsWith('video/') || fileType.startsWith('audio/')) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const newMedia = {
+                                id: Date.now() + i,
+                                user: currentUser,
+                                type: fileType,
+                                name: fileName,
+                                url: e.target.result
+                            };
+                            
+                            media.push(newMedia);
+                            localStorage.setItem('secretMedia', JSON.stringify(media));
+                            
+                            if (i === files.length - 1) {
+                                uploadStatus.textContent = `تم رفع ${files.length} ملف بنجاح!`;
+                                loadUserData();
+                            }
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    } else {
+                        alert(`نوع الملف ${fileName} غير مدعوم!`);
+                    }
+                }
+            }
+        });
+
+        // حذف وسائط
+        function deleteMedia(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الملف؟')) {
+                media = media.filter(item => item.id !== id);
+                localStorage.setItem('secretMedia', JSON.stringify(media));
+                loadUserData();
+            }
+        }
+
+        // تبديل الألسنة
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.style.display = 'none';
+                });
+                
+                document.getElementById(`${tab.dataset.tab}Tab`).style.display = 'block';
+            });
+        });
+
+        // عرض نموذج تسجيل الدخول عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            loginForm.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
